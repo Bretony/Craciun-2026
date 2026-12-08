@@ -3,16 +3,24 @@
   "short_name": "Lumini Crăciun",
   "description": "Consolă interactivă pentru jocul de lumini și muzică de Crăciun",
   "start_url": ".",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#020514",
   "theme_color": "#0a1931",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
 }
+
