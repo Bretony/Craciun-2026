@@ -87,17 +87,19 @@ body {
   padding-bottom: 14px;
   border-bottom: 1px solid rgba(212, 175, 55, 0.3);
 }
-
 .on-off {
   width: 64px;
   height: 64px;
   background: transparent;
   border: none;
+  outline: none;
   border-radius: 50%;
   padding: 0;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.2s, filter 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform 0.1s ease, filter 0.2s ease;
 }
 
 .on-off img {
@@ -245,4 +247,131 @@ body {
     box-shadow: none;
     text-shadow: none;
   }
+}
+/* ================= GLOBUL SPART SURPRIZĂ PRINTRE FULGI ================= */
+.glob-spart {
+  position: fixed;
+  top: -150px;
+  left: 15%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  /* Face exact 3 coborâri, apoi se oprește */
+  animation: coborare-glob 16s ease-in-out 3 forwards;
+  transition: top 1.2s ease-out, right 1.2s ease-out, left 1.2s ease-out;
+}
+
+.glob-spart:hover, .glob-spart:active {
+  animation-play-state: paused;
+  transform: scale(1.08);
+}
+
+/* Poziția finală fixă în partea dreaptă a ecranului după cele 3 dinamici */
+.glob-spart.glob-fix {
+  animation: none; /* Oprește coborârea */
+  left: auto;
+  right: 16px;
+  top: 22%; /* Sus-dreapta, deasupra consolei ca să nu se suprapună */
+  opacity: 1;
+}
+
+@keyframes coborare-glob {
+  0% {
+    top: -150px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 105vh;
+    opacity: 0;
+  }
+}
+
+/* Bula de dialog stil benzi desenate */
+.bula-dialog {
+  background: #fff8dc;
+  color: #0a1931;
+  border: 2px solid #d4af37;
+  border-radius: 14px;
+  padding: 7px 11px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+  max-width: 165px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 215, 0, 0.5);
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.bula-dialog strong {
+  color: #c8102e;
+  text-decoration: underline;
+}
+
+/* Săgeata mică de sub bula de dialog care arată spre glob */
+.bula-dialog::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 7px 0;
+  border-style: solid;
+  border-color: #d4af37 transparent transparent transparent;
+}
+
+/* Globul cu crăpătură luminoasă */
+.glob-vizual {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff4d6d, #c8102e 65%, #590010 100%);
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: balans-glob 3s ease-in-out infinite alternate;
+}
+
+/* Agățătoarea globului */
+.glob-vizual::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 14px;
+  height: 7px;
+  background: #ffd700;
+  border-radius: 3px 3px 0 0;
+}
+
+.glob-icon {
+  font-size: 1.4rem;
+  opacity: 0.25;
+}
+
+/* Crăpătura zig-zag de pe glob */
+.crapatura {
+  position: absolute;
+  font-size: 1.7rem;
+  color: #fff3b0;
+  text-shadow: 0 0 8px #ffffff, 0 0 14px #ffd700;
+  transform: rotate(-15deg);
+}
+
+/* Legănare stânga-dreapta în timp ce coboară sau stă fix în dreapta */
+@keyframes balans-glob {
+  0% { transform: translateX(-10px) rotate(-8deg); }
+  100% { transform: translateX(10px) rotate(8deg); }
 }

@@ -12,8 +12,8 @@ const lumini = [
   { element: document.querySelector(".heart-beat"), clasa: "porneste" },
   { element: document.querySelector(".shake"), clasa: "porneste_1" },
   { element: document.querySelector(".flip"), clasa: "porneste_2" },
-   { element: document.querySelector(".politie"), clasa: "porneste_3" },
-   { element: document.querySelector(".stroboscop"), clasa: "porneste_4" }
+  { element: document.querySelector(".politie"), clasa: "porneste_3" },
+  { element: document.querySelector(".stroboscop"), clasa: "porneste_4" }
 ];
 
 let intervalId = null;
@@ -24,20 +24,20 @@ let modSelectat = "auto";
 let indexCurent = 0;
 let timpInterval = 10500;
 
-// ================= SINTETIZATOR ELECTRONIC JINGLE BELLS =================
+// ================= SINTETIZATOR ELECTRONIC CRĂCIUN & EFECTE =================
 let audioCtx = null;
 let timerMelodie = null;
 let notaIndex = 0;
+let sirenaSus = true;
 
-// Notele (Frecvența în Hz și durata în ms) pentru refrenul Jingle Bells
 const melodieCraciun = [
-  { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 440 }, // Jin-gle bells
-  { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 440 }, // Jin-gle bells
-  { f: 659, d: 220 }, { f: 784, d: 220 }, { f: 523, d: 330 }, { f: 587, d: 110 }, { f: 659, d: 650 }, // Jin-gle all the way
+  { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 440 },
+  { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 440 },
+  { f: 659, d: 220 }, { f: 784, d: 220 }, { f: 523, d: 330 }, { f: 587, d: 110 }, { f: 659, d: 650 },
   { f: 0,   d: 200 },
-  { f: 698, d: 220 }, { f: 698, d: 220 }, { f: 698, d: 330 }, { f: 698, d: 110 }, // Oh what fun
-  { f: 698, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 110 }, { f: 659, d: 110 }, // it is to ride
-  { f: 659, d: 220 }, { f: 587, d: 220 }, { f: 587, d: 220 }, { f: 659, d: 220 }, { f: 587, d: 440 }, { f: 784, d: 440 }, // in a one-horse o-pen sleigh
+  { f: 698, d: 220 }, { f: 698, d: 220 }, { f: 698, d: 330 }, { f: 698, d: 110 },
+  { f: 698, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 110 }, { f: 659, d: 110 },
+  { f: 659, d: 220 }, { f: 587, d: 220 }, { f: 587, d: 220 }, { f: 659, d: 220 }, { f: 587, d: 440 }, { f: 784, d: 440 },
   { f: 0,   d: 500 }
 ];
 
@@ -48,7 +48,7 @@ const cantaNota = (frecventa, durata) => {
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   
-  osc.type = "triangle"; // Sunet plăcut, cald, tip clopoțel electronic
+  osc.type = "triangle";
   osc.frequency.setValueAtTime(frecventa, audioCtx.currentTime);
   
   gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
@@ -59,9 +59,6 @@ const cantaNota = (frecventa, durata) => {
   osc.start();
   osc.stop(audioCtx.currentTime + durata / 1000);
 };
-
-let sirenaSus = true;
-
 
 const pornesteMuzica = () => {
   clearTimeout(timerMelodie);
@@ -79,7 +76,7 @@ const pornesteMuzica = () => {
 
   // Mod 4: Beat electronic rapid pentru Stroboscop
   if (modActivAcum === "4") {
-    cantaNota(110, 90); // Puls bass grav (A2) sincronizat cu fulgerele
+    cantaNota(110, 90);
     timerMelodie = setTimeout(pornesteMuzica, 280);
     return;
   }
@@ -110,12 +107,15 @@ const pornesteCiclu = () => {
   if (modSelectat === "auto") {
     indexCurent = 0;
     afiseazaLumina(indexCurent);
+    pornesteMuzica();
     intervalId = setInterval(() => {
       indexCurent = (indexCurent + 1) % lumini.length;
       afiseazaLumina(indexCurent);
+      pornesteMuzica(); // Actualizează sunetul când trece pe Poliție sau Strob în modul Auto
     }, timpInterval);
   } else {
     afiseazaLumina(parseInt(modSelectat));
+    pornesteMuzica(); // Schimbă sunetul instantaneu la click pe buton
   }
 };
 
@@ -139,9 +139,8 @@ btnPower.addEventListener("click", () => {
     btnPower.classList.add("activ-power");
     statusText.textContent = "Instalație Pornită";
     intervalZapada = setInterval(creeazaFulg, 150);
-    pornesteCiclu();
     notaIndex = 0;
-    pornesteMuzica();
+    pornesteCiclu();
   } else {
     btnPower.classList.remove("activ-power");
     statusText.textContent = "Instalație Oprită";
@@ -186,28 +185,21 @@ sliderVit.addEventListener("change", () => {
   if (estePornit && modSelectat === "auto") pornesteCiclu();
 });
 
+// ================= GLOBUL SPART: 3 DINAMICI APOI FIX ÎN DREAPTA =================
+const globSpart = document.getElementById("globSpart");
 
-// ================= LOGICA INSTALARE APLICAȚIE (PWA) =================
+if (globSpart) {
+  globSpart.addEventListener("animationiteration", () => {
+    const pozitieAleatorie = Math.floor(Math.random() * 50) + 10;
+    globSpart.style.left = pozitieAleatorie + "%";
+  });
+
+  globSpart.addEventListener("animationend", () => {
+    globSpart.classList.add("glob-fix");
+  });
+}
+
+// ================= SERVICE WORKER (INVITAȚIE NATIVĂ BROWSER) =================
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
-
-let evenimentInstalare = null;
-const btnInstall = document.getElementById("btnInstall");
-
-// Browserul (Chrome/Android/Edge) anunță că aplicația poate fi instalată
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  evenimentInstalare = e;
-  btnInstall.style.display = "block"; // Afișăm butonul auriu în consolă
-});
-
-btnInstall.addEventListener("click", async () => {
-  if (!evenimentInstalare) return;
-  evenimentInstalare.prompt(); // Deschide fereastra oficială "Instalează aplicația?"
-  const { outcome } = await evenimentInstalare.userChoice;
-  if (outcome === "accepted") {
-    btnInstall.style.display = "none";
-  }
-  evenimentInstalare = null;
-});
