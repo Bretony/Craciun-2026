@@ -1,0 +1,18 @@
+{
+  "name": "Lumini de Crăciun 2026",
+  "short_name": "Lumini Crăciun",
+  "description": "Consolă interactivă pentru jocul de lumini și muzică de Crăciun",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#020514",
+  "theme_color": "#0a1931",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

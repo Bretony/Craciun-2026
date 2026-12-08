@@ -1,0 +1,170 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh; /* Se adaptează automat la bara de adresă a telefonului */
+  justify-content: space-between;
+  align-items: center;
+  background: radial-gradient(circle at center, #0a1931 0%, #020514 100%);
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.container-general {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+}
+
+.extend {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.extend a {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 40px;
+  font-family: 'Mountains of Christmas', cursive, sans-serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  border-radius: 50%;
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.heart-beat.porneste a {
+  display: flex;
+  color: #ffd700;
+  text-shadow: 0 0 15px #fff, 0 0 30px #ffd700;
+  background: radial-gradient(circle, #d40000 30%, #800000 100%);
+  box-shadow: 0 0 35px 30px rgba(212, 0, 0, 0.7), 0 0 70px 50px rgba(255, 215, 0, 0.4);
+  animation: puls-craciun 1.4s ease-in-out infinite;
+}
+
+.shake.porneste_1 a {
+  display: flex;
+  color: #ffffff;
+  text-shadow: 0 0 15px #a8ff78;
+  background: radial-gradient(circle, #0f8a2c 30%, #064715 100%);
+  box-shadow: 0 0 35px 30px rgba(15, 138, 44, 0.7), 0 0 70px 50px rgba(200, 16, 46, 0.5);
+  animation: sclipire-brad 1.2s linear infinite;
+}
+
+.flip.porneste_2 a {
+  display: flex;
+  color: #800000;
+  text-shadow: 0 0 10px #ffffff;
+  background: radial-gradient(circle, #fff3b0 20%, #ffd700 100%);
+  box-shadow: 0 0 40px 40px rgba(255, 215, 0, 0.8), 0 0 80px 60px rgba(255, 255, 255, 0.4);
+  animation: alternanta-festiva 2.5s ease-in-out infinite;
+}
+
+.consola {
+  width: 100%;
+  max-width: 420px;
+  background-color: rgba(11, 15, 25, 0.92);
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+  border-radius: 16px;
+  padding: 18px;
+  z-index: 10;
+  color: #fff8dc;
+}
+
+.consola-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.on-off {
+  width: 58px;
+  height: 58px;
+  background-color: #c8102e;
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+
+.on-off.activ-power {
+  background-color: #0f8a2c;
+  box-shadow: 0 0 15px #0f8a2c;
+}
+
+.text {
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+.subtext {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.controles {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controles label {
+  font-size: 0.85rem;
+  color: #d4af37;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-grup {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.mod-btn {
+  padding: 8px 4px;
+  background: #161d2f;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.mod-btn.activ {
+  border-color: #ffd700;
+  background: #2a2210;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.slider-grup input[type="range"] {
+  width: 100%;
+  margin-top: 5px;
+  accent-color: #d4af37;
+}
+
+@keyframes puls-craciun { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: 0.75; } }
+@keyframes sclipire-brad { 0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: 0.35; } }
+@keyframes alternanta-festiva { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); filter: hue-rotate(-25deg); } }
+
+#zapada { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.fulg { position: absolute; top: -20px; color: #fff; user-select: none; opacity: 0.85; animation: cadere linear infinite; }
+@keyframes cadere { to { transform: translateY(105vh) rotate(360deg); } }

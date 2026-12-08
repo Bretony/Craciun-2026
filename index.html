@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1931" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="https://googleapis.com|Mountains+of+Christmas:700" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Consolă Lumini Crăciun</title>
+  </head>
+  <body>
+    <div id="zapada"></div>
+
+    <!-- Zona de animație vizuală -->
+    <div class="container-general">
+      <div class="extend"><div class="heart-beat"><a class="poz">Crăciun</a></div></div>
+      <div class="extend"><div class="shake"><a class="poz">Fericit!</a></div></div>
+      <div class="extend"><div class="flip"><a class="poz">🎄 2026 🎄</a></div></div>
+    </div>
+
+    <!-- Consola de Management 3-în-1 -->
+    <div class="consola">
+      <div class="consola-header">
+        <button class="on-off" id="buton">⏻</button>
+        <div style="flex: 1;">
+          <p class="text" id="statusText">Instalație Oprită</p>
+          <span class="subtext">Consolă Mobil • 120 LED-uri</span>
+        </div>
+        <button class="mod-btn" id="btnMuzica" style="padding: 10px;">🔊 On</button>
+      </div>
+
+      <div class="controles">
+        <label>Mod Joc Lumini:</label>
+        <div class="btn-grup">
+          <button class="mod-btn activ" data-mod="auto">🔄 Auto</button>
+          <button class="mod-btn" data-mod="0">🔴 Roșu</button>
+          <button class="mod-btn" data-mod="1">🟢 Verde</button>
+          <button class="mod-btn" data-mod="2">🟡 Auriu</button>
+        </div>
+
+        <div class="slider-grup">
+          <label>Luminozitate LED: <span id="valLum">70%</span></label>
+          <input type="range" id="sliderLum" min="10" max="255" value="180" />
+        </div>
+
+        <div class="slider-grup">
+          <label>Interval Auto: <span id="valVit">10.5s</span></label>
+          <input type="range" id="sliderVit" min="3" max="30" step="0.5" value="10.5" />
+        </div>
+
+        <!-- Buton Instalare Aplicație (apare automat când poate fi instalată) -->
+        <button id="btnInstall" style="display: none; margin-top: 6px; padding: 10px; background: linear-gradient(90deg, #c8102e, #800000); border: 1px solid #ffd700; color: #fff8dc; border-radius: 10px; font-family: inherit; font-weight: bold; cursor: pointer;">
+          📲 Instalează Aplicația pe Telefon
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
