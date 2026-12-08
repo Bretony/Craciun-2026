@@ -89,21 +89,31 @@ body {
 }
 
 .on-off {
-  width: 58px;
-  height: 58px;
-  background-color: #c8102e;
-  border: 2px solid #ffd700;
-  border-radius: 12px;
-  color: white;
-  font-size: 26px;
+  width: 64px;
+  height: 64px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
   cursor: pointer;
   flex-shrink: 0;
-  transition: 0.2s;
+  transition: transform 0.2s, filter 0.2s;
 }
 
+.on-off img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.on-off:active {
+  transform: scale(0.92);
+}
+
+/* Când instalația este pornită, îi dăm o strălucire verde în jur */
 .on-off.activ-power {
-  background-color: #0f8a2c;
-  box-shadow: 0 0 15px #0f8a2c;
+  filter: drop-shadow(0 0 12px #22c55e);
 }
 
 .text {
