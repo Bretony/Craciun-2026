@@ -11,7 +11,9 @@ const valVit = document.getElementById("valVit");
 const lumini = [
   { element: document.querySelector(".heart-beat"), clasa: "porneste" },
   { element: document.querySelector(".shake"), clasa: "porneste_1" },
-  { element: document.querySelector(".flip"), clasa: "porneste_2" }
+  { element: document.querySelector(".flip"), clasa: "porneste_2" },
+   { element: document.querySelector(".politie"), clasa: "porneste_3" },
+   { element: document.querySelector(".stroboscop"), clasa: "porneste_4" }
 ];
 
 let intervalId = null;
@@ -58,14 +60,34 @@ const cantaNota = (frecventa, durata) => {
   osc.stop(audioCtx.currentTime + durata / 1000);
 };
 
+let sirenaSus = true;
+
+
 const pornesteMuzica = () => {
   clearTimeout(timerMelodie);
   if (!estePornit || !muzicaActiva) return;
 
+  const modActivAcum = modSelectat === "auto" ? String(indexCurent) : modSelectat;
+
+  // Mod 3: Sirenă Poliție
+  if (modActivAcum === "3") {
+    cantaNota(sirenaSus ? 880 : 620, 320);
+    sirenaSus = !sirenaSus;
+    timerMelodie = setTimeout(pornesteMuzica, 340);
+    return;
+  }
+
+  // Mod 4: Beat electronic rapid pentru Stroboscop
+  if (modActivAcum === "4") {
+    cantaNota(110, 90); // Puls bass grav (A2) sincronizat cu fulgerele
+    timerMelodie = setTimeout(pornesteMuzica, 280);
+    return;
+  }
+
+  // Modurile 0, 1, 2: Jingle Bells
   const nota = melodieCraciun[notaIndex];
   cantaNota(nota.f, nota.d);
   notaIndex = (notaIndex + 1) % melodieCraciun.length;
-
   timerMelodie = setTimeout(pornesteMuzica, nota.d + 40);
 };
 
