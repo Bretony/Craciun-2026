@@ -275,7 +275,7 @@ body {
   animation: none; /* Oprește coborârea */
   left: auto;
   right: 16px;
-  top: 50%; /* Sus-dreapta, deasupra consolei ca să nu se suprapună */
+  top: 22%; /* Sus-dreapta, deasupra consolei ca să nu se suprapună */
   opacity: 1;
 }
 
