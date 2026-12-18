@@ -349,41 +349,5 @@ if (btnShare && modalShare) {
     }
   });
 }
-// ================= INVITAȚIE & BUTON INSTALARE PWA =================
-let evenimentInstalare = null;
-const btnInstall = document.getElementById("btnInstall");
 
-window.addEventListener("beforeinstallprompt", (e) => {
-  // Oprim banner-ul implicit ca să controlăm noi momentul
-  e.preventDefault();
-  evenimentInstalare = e;
-
-  // Afișăm butonul de instalare în consolă
-  if (btnInstall) {
-    btnInstall.style.display = "inline-block";
-  }
-});
-
-if (btnInstall) {
-  btnInstall.addEventListener("click", async () => {
-    if (!evenimentInstalare) return;
-
-    // Deschide fereastra nativă a telefonului: "Instalează aplicația?"
-    evenimentInstalare.prompt();
-    const { outcome } = await evenimentInstalare.userChoice;
-
-    if (outcome === "accepted") {
-      btnInstall.style.display = "none";
-    }
-    evenimentInstalare = null;
-  });
-}
-
-// Ascunde butonul automat după ce aplicația a fost instalată
-window.addEventListener("appinstalled", () => {
-  if (btnInstall) {
-    btnInstall.style.display = "none";
-  }
-  evenimentInstalare = null;
-});
 
