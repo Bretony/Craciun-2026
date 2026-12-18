@@ -380,7 +380,7 @@ body {
   top: auto !important;      /* Anulează poziția de sus din timpul căderii */
   left: auto !important;     /* Anulează poziția aleatorie de pe stânga */
   right: 15px !important;    /* Îl așază în partea dreaptă */
-  bottom: 135px !important;  /* Îl ridică exact deasupra consolei */
+  bottom: 275px !important;  /* Îl ridică exact deasupra consolei */
   animation: none !important;
   transform: none !important;
   z-index: 999;
