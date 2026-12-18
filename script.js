@@ -254,36 +254,80 @@ if (globSpart) {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
-// ================= BUTON SHARE NATIV PE MOBIL =================
+// ================= CITIRE & GENERARE URARE PERSONALIZATĂ ÎN LINK =================
 const btnShare = document.getElementById("btnShare");
+const modalShare = document.getElementById("modalShare");
+const inputNume = document.getElementById("inputNume");
+const inputMesaj = document.getElementById("inputMesaj");
+const btnTrimiteShare = document.getElementById("btnTrimiteShare");
+const btnAnuleazaShare = document.getElementById("btnAnuleazaShare");
+const boxUrare = document.getElementById("urarePersonalizata");
 
-if (btnShare) {
-  btnShare.addEventListener("click", async () => {
-    const dateShare = {
-      title: "🎄 Instalație & Urare de Crăciun!",
-      text: "✨ Aprinde instalația de Crăciun și ascultă colindul! Sărbători fericite! 🎅🎶",
-      url: window.location.href
-    };
+// 1. La deschiderea aplicației, verificăm dacă link-ul conține o urare
+const paramsUrl = new URLSearchParams(window.location.search);
+const numeExpeditor = paramsUrl.get("deLa");
+const mesajCustom = paramsUrl.get("mesaj");
 
-    // Pe telefon (Android / iPhone) deschide meniul nativ (WhatsApp, Messenger etc.)
+if ((numeExpeditor || mesajCustom) && boxUrare) {
+  boxUrare.textContent = "";
+  const prefix = document.createTextNode(
+    "🎁 " + (mesajCustom ? `"${mesajCustom}" ` : "") + (numeExpeditor ? "— din partea lui " : "")
+  );
+  boxUrare.appendChild(prefix);
+
+  if (numeExpeditor) {
+    const strongNume = document.createElement("strong");
+    strongNume.textContent = numeExpeditor + "!";
+    boxUrare.appendChild(strongNume);
+  }
+  boxUrare.style.display = "block";
+}
+
+// 2. Deschidem fereastra de personalizare la click pe Share
+if (btnShare && modalShare) {
+  btnShare.addEventListener("click", () => {
+    modalShare.style.display = "flex";
+  });
+
+  btnAnuleazaShare.addEventListener("click", () => {
+    modalShare.style.display = "none";
+  });
+
+  // 3. Construim link-ul cu nume + mesaj și îl trimitem
+  btnTrimiteShare.addEventListener("click", async () => {
+    const nume = inputNume.value.trim();
+    const mesaj = inputMesaj.value.trim();
+
+    // Ia automat adresa exactă (ex: https://Bretony.github.io/Craciun-2026)
+    const urlNou = new URL(window.location.origin + window.location.pathname);
+    if (nume) urlNou.searchParams.set("deLa", nume);
+    if (mesaj) urlNou.searchParams.set("mesaj", mesaj);
+
+    const linkFinal = urlNou.toString();
+    modalShare.style.display = "none";
+
+    const textMesajShare = nume
+      ? `🎄 ${nume} ți-a trimis o instalație și o urare de Crăciun! Aprinde luminițele aici:`
+      : `✨ Aprinde instalația de Crăciun și ascultă colindul! Sărbători fericite! 🎅🎶`;
+
     if (navigator.share) {
       try {
-        await navigator.share(dateShare);
-      } catch (err) {
-        // Utilizatorul a închis meniul de share fără să trimită
-      }
+        await navigator.share({
+          title: "🎄 Urare de Crăciun!",
+          text: textMesajShare,
+          url: linkFinal
+        });
+      } catch (err) {}
     } else {
-      // Pe laptop / desktop copiază link-ul în clipboard
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(linkFinal);
         const textInitial = btnShare.textContent;
         btnShare.textContent = "✅ Copiat!";
-        setTimeout(() => {
-          btnShare.textContent = textInitial;
-        }, 2000);
+        setTimeout(() => { btnShare.textContent = textInitial; }, 2000);
       } catch (err) {
-        alert("Copiază acest link: " + window.location.href);
+        alert("Copiază acest link: " + linkFinal);
       }
     }
   });
 }
+
