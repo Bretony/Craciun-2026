@@ -262,25 +262,44 @@ const inputMesaj = document.getElementById("inputMesaj");
 const btnTrimiteShare = document.getElementById("btnTrimiteShare");
 const btnAnuleazaShare = document.getElementById("btnAnuleazaShare");
 const boxUrare = document.getElementById("urarePersonalizata");
+const textUrare = document.getElementById("textUrare");
+const btnInchideUrare = document.getElementById("btnInchideUrare");
 
 // 1. La deschiderea aplicației, verificăm dacă link-ul conține o urare
 const paramsUrl = new URLSearchParams(window.location.search);
 const numeExpeditor = paramsUrl.get("deLa");
 const mesajCustom = paramsUrl.get("mesaj");
 
-if ((numeExpeditor || mesajCustom) && boxUrare) {
-  boxUrare.textContent = "";
+const ascundeUrarea = () => {
+  if (!boxUrare) return;
+  boxUrare.style.opacity = "0";
+  boxUrare.style.transform = "translate(-50%, -15px)";
+  setTimeout(() => {
+    boxUrare.style.display = "none";
+  }, 400);
+};
+
+if ((numeExpeditor || mesajCustom) && boxUrare && textUrare) {
+  textUrare.textContent = "";
   const prefix = document.createTextNode(
-    "🎁 " + (mesajCustom ? `"${mesajCustom}" ` : "") + (numeExpeditor ? "— din partea lui " : "")
+    "🎁 " + (mesajCustom ? `"${mesajCustom}" ` : "") + (numeExpeditor ? "— de la " : "")
   );
-  boxUrare.appendChild(prefix);
+  textUrare.appendChild(prefix);
 
   if (numeExpeditor) {
     const strongNume = document.createElement("strong");
     strongNume.textContent = numeExpeditor + "!";
-    boxUrare.appendChild(strongNume);
+    textUrare.appendChild(strongNume);
   }
-  boxUrare.style.display = "block";
+
+  boxUrare.style.display = "flex";
+
+  // Dispare singur după 12 secunde ca să lase ecranul complet liber
+  setTimeout(ascundeUrarea, 12000);
+}
+
+if (btnInchideUrare) {
+  btnInchideUrare.addEventListener("click", ascundeUrarea);
 }
 
 // 2. Deschidem fereastra de personalizare la click pe Share
