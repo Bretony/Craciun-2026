@@ -393,15 +393,48 @@ body {
 }
 
 /* ================= URARE PERSONALIZATĂ & MODAL SHARE ================= */
-.urare-personalizata {
-  margin-top: 6px;
-  padding: 5px 10px;
-  background: rgba(212, 175, 55, 0.15);
-  border-left: 3px solid #ffd700;
-  border-radius: 6px;
-  font-size: 0.85rem;
+/* ================= BANNER URARE PLUTITOR SUS (ÎN AFARA CONSOLEI) ================= */
+.urare-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 420px;
+  background: rgba(11, 15, 25, 0.92);
+  border: 1px solid #d4af37;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 50;
+  font-size: 0.78rem;
+  line-height: 1.35;
   color: #fff3b0;
-  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.urare-banner strong {
+  color: #ffd700;
+}
+
+#btnInchideUrare {
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #d4af37;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-share {
