@@ -377,5 +377,19 @@ body {
   opacity: 1 !important;
   z-index: 20 !important;
 }
+#btnShare {
+  padding: 8px 12px;
+  border-color: #d4af37;
+  background: #161d2f;
+  color: #fff8dc;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+#btnShare:active {
+  transform: scale(0.94);
+  background: #2a2210;
+}
 
 
