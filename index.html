@@ -45,6 +45,8 @@
           <p class="text" id="statusText">Instalație Oprită</p>
           <span class="subtext">Consolă Mobil • 120 LED-uri</span>
         </div>
+        <div id="urarePersonalizata" class="urare-personalizata" style="display: none;"></div>
+
         <button class="mod-btn" id="btnMuzica" style="padding: 10px;">🔊 On</button>
         <button id="btnShare" class="mod-btn" title="Trimite urarea">📤 Share</button>
 
@@ -72,6 +74,18 @@
         </div>
       </div>
     </div>
+    
+<div id="modalShare" class="modal-share" style="display: none;">
+  <div class="modal-continut">
+    <h3>🎄 Personalizează urarea</h3>
+    <input type="text" id="inputNume" placeholder="Numele tău (ex: Andrei)" maxlength="25">
+    <input type="text" id="inputMesaj" placeholder="Mesaj (ex: Crăciun fericit alături de cei dragi!)" maxlength="70">
+    <div class="modal-butoane">
+      <button id="btnAnuleazaShare" class="mod-btn">Anulează</button>
+      <button id="btnTrimiteShare" class="mod-btn activ">📤 Trimite</button>
+    </div>
+  </div>
+</div>
 
     <script src="script.js"></script>
   </body>
