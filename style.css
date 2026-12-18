@@ -251,7 +251,7 @@ body {
 /* ================= GLOBUL SPART SURPRIZĂ PRINTRE FULGI ================= */
 .glob-spart {
   position: fixed;
-  top: -150px;
+  top: -15px;
   left: 15%;
   z-index: 8;
   display: flex;
