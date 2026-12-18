@@ -254,3 +254,36 @@ if (globSpart) {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+// ================= BUTON SHARE NATIV PE MOBIL =================
+const btnShare = document.getElementById("btnShare");
+
+if (btnShare) {
+  btnShare.addEventListener("click", async () => {
+    const dateShare = {
+      title: "🎄 Instalație & Urare de Crăciun!",
+      text: "✨ Aprinde instalația de Crăciun și ascultă colindul! Sărbători fericite! 🎅🎶",
+      url: window.location.href
+    };
+
+    // Pe telefon (Android / iPhone) deschide meniul nativ (WhatsApp, Messenger etc.)
+    if (navigator.share) {
+      try {
+        await navigator.share(dateShare);
+      } catch (err) {
+        // Utilizatorul a închis meniul de share fără să trimită
+      }
+    } else {
+      // Pe laptop / desktop copiază link-ul în clipboard
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const textInitial = btnShare.textContent;
+        btnShare.textContent = "✅ Copiat!";
+        setTimeout(() => {
+          btnShare.textContent = textInitial;
+        }, 2000);
+      } catch (err) {
+        alert("Copiază acest link: " + window.location.href);
+      }
+    }
+  });
+}
