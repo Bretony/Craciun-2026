@@ -29,6 +29,7 @@ let audioCtx = null;
 let timerMelodie = null;
 let notaIndex = 0;
 let sirenaSus = true;
+let oscilatorActiv = null; // Reținem oscilatorul curent ca să îl putem tăia instant
 
 const melodieCraciun = [
   { f: 659, d: 220 }, { f: 659, d: 220 }, { f: 659, d: 440 },
@@ -42,8 +43,22 @@ const melodieCraciun = [
 ];
 
 const cantaNota = (frecventa, durata) => {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!estePornit || !muzicaActiva) return;
+
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  // Pe mobil, AudioContext poate porni în starea "suspended" și trebuie trezit
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+
   if (frecventa === 0) return;
+
+  // Oprim orice notă anterioară rămasă activă
+  if (oscilatorActiv) {
+    try { oscilatorActiv.stop(); } catch (e) {}
+  }
 
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -58,6 +73,7 @@ const cantaNota = (frecventa, durata) => {
   gain.connect(audioCtx.destination);
   osc.start();
   osc.stop(audioCtx.currentTime + durata / 1000);
+  oscilatorActiv = osc;
 };
 
 const pornesteMuzica = () => {
@@ -90,6 +106,21 @@ const pornesteMuzica = () => {
 
 const opresteMuzica = () => {
   clearTimeout(timerMelodie);
+  timerMelodie = null;
+
+  // 1. Oprim imediat nota curentă
+  if (oscilatorActiv) {
+    try {
+      oscilatorActiv.stop();
+      oscilatorActiv.disconnect();
+    } catch (e) {}
+    oscilatorActiv = null;
+  }
+
+  // 2. Suspendăm complet motorul audio al telefonului
+  if (audioCtx && audioCtx.state === "running") {
+    audioCtx.suspend();
+  }
 };
 
 // ================= LOGICA LUMINI & CONSOLĂ =================
@@ -111,11 +142,11 @@ const pornesteCiclu = () => {
     intervalId = setInterval(() => {
       indexCurent = (indexCurent + 1) % lumini.length;
       afiseazaLumina(indexCurent);
-      pornesteMuzica(); // Actualizează sunetul când trece pe Poliție sau Strob în modul Auto
+      pornesteMuzica();
     }, timpInterval);
   } else {
     afiseazaLumina(parseInt(modSelectat));
-    pornesteMuzica(); // Schimbă sunetul instantaneu la click pe buton
+    pornesteMuzica();
   }
 };
 
@@ -132,6 +163,17 @@ const creeazaFulg = () => {
   setTimeout(() => fulg.remove(), durata * 1000);
 };
 
+const opresteCompletAplicatia = () => {
+  estePornit = false;
+  btnPower.classList.remove("activ-power");
+  statusText.textContent = "Instalație Oprită";
+  clearInterval(intervalId);
+  clearInterval(intervalZapada);
+  containerZapada.innerHTML = "";
+  stingeTot();
+  opresteMuzica();
+};
+
 btnPower.addEventListener("click", () => {
   estePornit = !estePornit;
 
@@ -142,13 +184,7 @@ btnPower.addEventListener("click", () => {
     notaIndex = 0;
     pornesteCiclu();
   } else {
-    btnPower.classList.remove("activ-power");
-    statusText.textContent = "Instalație Oprită";
-    clearInterval(intervalId);
-    clearInterval(intervalZapada);
-    containerZapada.innerHTML = "";
-    stingeTot();
-    opresteMuzica();
+    opresteCompletAplicatia();
   }
 });
 
@@ -159,6 +195,21 @@ btnMuzica.addEventListener("click", () => {
     pornesteMuzica();
   } else {
     opresteMuzica();
+  }
+});
+
+// ================= OPRIRE AUTOMATĂ LA IEȘIRE / BLOCARE ECRAN =================
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && estePornit) {
+    opresteCompletAplicatia();
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  opresteMuzica();
+  if (audioCtx) {
+    audioCtx.close();
+    audioCtx = null;
   }
 });
 
