@@ -270,15 +270,6 @@ body {
   transform: scale(1.08);
 }
 
-/* Poziția finală fixă în partea dreaptă a ecranului după cele 3 dinamici */
-.glob-spart.glob-fix {
-  animation: none; /* Oprește coborârea */
-  left: auto;
-  right: 16px;
-  top: 22%; /* Sus-dreapta, deasupra consolei ca să nu se suprapună */
-  opacity: 1;
-}
-
 @keyframes coborare-glob {
   0% {
     top: -150px;
@@ -375,13 +366,16 @@ body {
   0% { transform: translateX(-10px) rotate(-8deg); }
   100% { transform: translateX(10px) rotate(8deg); }
 }
-.glob-fix {
+/* Poziția finală fixă în dreapta, chiar deasupra consolei */
+.glob-spart.glob-fix {
   position: fixed !important;
-  top: auto !important;      /* Anulează poziția de sus din timpul căderii */
-  left: auto !important;     /* Anulează poziția aleatorie de pe stânga */
-  right: 15px !important;    /* Îl așază în partea dreaptă */
-  bottom: 135px !important;  /* Îl ridică exact deasupra consolei */
+  top: auto !important;
+  left: auto !important;
+  right: 16px !important;
+  bottom: 335px !important; /* Înălțimea consolei (~310px) + padding (12px) + spațiu liber */
   animation: none !important;
-  transform: none !important;
-  z-index: 999;
+  opacity: 1 !important;
+  z-index: 20 !important;
 }
+
+
